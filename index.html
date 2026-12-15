@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exemplos práticos de textContent, innerText e innerHTML no JavaScript.">
+  <title>DOM na prática | textContent, innerText e innerHTML</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DOM na prática">
+      <span class="brand-mark">JS</span>
+      <span>DOM <span class="muted">na prática</span></span>
+    </a>
+    <span class="tag">JavaScript • DOM</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">ESTUDOS DE JAVASCRIPT</p>
+      <h1>Três maneiras de trabalhar com o conteúdo HTML.</h1>
+      <p class="intro">Entenda a diferença entre <code>textContent</code>, <code>innerText</code> e <code>innerHTML</code> com exemplos interativos inspirados em um sistema de agendamento.</p>
+    </section>
+
+    <section class="concept-grid" aria-label="Resumo das propriedades">
+      <article class="concept">
+        <span class="number">01</span>
+        <h2>textContent</h2>
+        <p>Acessa todo o texto do elemento, inclusive o que está escondido pelo CSS. Não interpreta as tags HTML.</p>
+        <span class="mini-label">TEXTO COMPLETO</span>
+      </article>
+      <article class="concept">
+        <span class="number">02</span>
+        <h2>innerText</h2>
+        <p>Considera o texto renderizado e visível na página, respeitando estilos como <code>display: none</code>.</p>
+        <span class="mini-label">TEXTO VISÍVEL</span>
+      </article>
+      <article class="concept">
+        <span class="number">03</span>
+        <h2>innerHTML</h2>
+        <p>Acessa ou substitui o conteúdo interno como HTML, incluindo elementos e suas tags.</p>
+        <span class="mini-label">ESTRUTURA HTML</span>
+      </article>
+    </section>
+
+    <section class="examples">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TESTE VOCÊ MESMO</p>
+          <h2>Exemplos na prática</h2>
+        </div>
+        <p class="section-note">Clique nos botões e observe o resultado.</p>
+      </div>
+
+      <article class="example-card">
+        <div class="example-heading">
+          <div>
+            <span class="property-index">EXEMPLO 01</span>
+            <h3>Atualizar o status de um agendamento</h3>
+          </div>
+          <span class="property-pill">textContent</span>
+        </div>
+        <p class="description">Imagine que o administrador confirmou o horário de um cliente. Só precisamos trocar o texto do status.</p>
+        <div class="demo-row">
+          <div class="booking">
+            <div class="booking-icon">🚘</div>
+            <div class="booking-info">
+              <strong>Lavagem Master</strong>
+              <span>Cliente: João • 09:00</span>
+            </div>
+            <span id="booking-status" class="status pending">Pendente</span>
+          </div>
+          <button id="confirm-button" class="button">Confirmar agendamento</button>
+        </div>
+        <pre><code>const status = document.querySelector("#booking-status");
+status.textContent = "Confirmado";</code></pre>
+        <p class="explanation"><strong>Por que textContent?</strong> Porque estamos alterando apenas um texto, sem criar tags HTML.</p>
+      </article>
+
+      <article class="example-card">
+        <div class="example-heading">
+          <div>
+            <span class="property-index">EXEMPLO 02</span>
+            <h3>Obter somente as informações visíveis</h3>
+          </div>
+          <span class="property-pill">innerText</span>
+        </div>
+        <p class="description">O resumo abaixo tem um identificador interno escondido. O <code>innerText</code> retorna o texto que está visível.</p>
+        <div class="demo-row two-columns">
+          <div id="appointment-summary" class="summary">
+            <strong>Resumo do agendamento</strong>
+            <span>Cliente: Maria</span>
+            <span>Serviço: Lavagem Zero KM</span>
+            <span>Horário: 10:30</span>
+            <span class="hidden-info">ID interno: RR-2048</span>
+          </div>
+          <div class="output-panel">
+            <span class="output-label">RESULTADO DO innerText</span>
+            <pre id="innertext-output" class="output"><code>Clique em “Ler texto visível”.</code></pre>
+            <button id="read-button" class="button button-secondary">Ler texto visível</button>
+          </div>
+        </div>
+        <pre><code>const resumo = document.querySelector("#appointment-summary");
+console.log(resumo.innerText);</code></pre>
+        <p class="explanation"><strong>Por que innerText?</strong> Porque queremos obter o texto renderizado, sem incluir o conteúdo escondido com CSS.</p>
+      </article>
+
+      <article class="example-card">
+        <div class="example-heading">
+          <div>
+            <span class="property-index">EXEMPLO 03</span>
+            <h3>Criar um card de serviço</h3>
+          </div>
+          <span class="property-pill">innerHTML</span>
+        </div>
+        <p class="description">Podemos inserir uma estrutura HTML dentro de uma área vazia, criando título, descrição e preço.</p>
+        <div class="demo-row two-columns">
+          <div id="service-preview" class="service-preview">
+            <span class="empty-state">O card aparecerá aqui.</span>
+          </div>
+          <div class="output-panel">
+            <span class="output-label">ÁREA DE DEMONSTRAÇÃO</span>
+            <p class="output-description">Clique para inserir o HTML do serviço. Clique novamente para limpar.</p>
+            <button id="create-card-button" class="button">Criar card de serviço</button>
+          </div>
+        </div>
+        <pre><code>const area = document.querySelector("#service-preview");
+
+area.innerHTML = `
+  &lt;h4&gt;Lavagem Master&lt;/h4&gt;
+  &lt;p&gt;Limpeza completa do veículo&lt;/p&gt;
+  &lt;strong&gt;R$ 150,00&lt;/strong&gt;
+`;</code></pre>
+        <p class="explanation"><strong>Por que innerHTML?</strong> Porque precisamos inserir elementos HTML, não apenas um texto simples.</p>
+      </article>
+    </section>
+
+    <section class="comparison">
+      <p class="eyebrow">PARA MEMORIZAR</p>
+      <h2>Qual propriedade devo usar?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Propriedade</th><th>Texto oculto</th><th>Interpreta tags HTML</th><th>Uso comum</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>textContent</code></td><td>Sim</td><td>Não</td><td>Ler ou alterar texto</td></tr>
+            <tr><td><code>innerText</code></td><td>Não</td><td>Não</td><td>Obter texto visível</td></tr>
+            <tr><td><code>innerHTML</code></td><td>Sim</td><td>Sim</td><td>Ler ou inserir HTML</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip">
+        <strong>⚠️ Dica de segurança</strong>
+        <p>Evite inserir dados digitados por usuários diretamente com <code>innerHTML</code>. Isso pode abrir espaço para ataques XSS. Para exibir texto fornecido pelo usuário, prefira <code>textContent</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Feito para praticar JavaScript e manipulação do DOM.</span>
+    <span>HTML • CSS • JavaScript</span>
+  </footer>
+</body>
+</html>
